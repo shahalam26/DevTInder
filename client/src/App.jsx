@@ -31,6 +31,18 @@ function App() {
 
   useEffect(() => {
     const checkStatus = async () => {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get("token");
+
+      if (token) {
+        localStorage.setItem("token", token);
+        params.delete("token");
+
+        const nextSearch = params.toString();
+        const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}${window.location.hash}`;
+        window.history.replaceState({}, document.title, nextUrl);
+      }
+
       try {
         const res = await api.get("/me");
         setAuth(true);
@@ -63,6 +75,7 @@ function App() {
     try {
       await api.post("/logout");
     } finally {
+      localStorage.removeItem("token");
       setAuth(false);
       setUser(null);
     }

@@ -144,7 +144,7 @@ authRouter.post("/login", async (req, res) => {
       secure: process.env.NODE_ENV === "production" || true
     });
 
-    res.send("Login successful");
+    res.status(200).json({ message: "Login successful", token });
   } catch (err) {
     res.status(500).json({ message: "Server error" });
   }

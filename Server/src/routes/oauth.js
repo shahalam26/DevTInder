@@ -8,16 +8,45 @@ const User = require('../models/user');
 const oauthRouter = express.Router();
 
 const stripTrailingSlash = (url = "") => url.replace(/\/+$/, "");
+const DEFAULT_FRONTEND_URL = "https://dev-tinder-orpin.vercel.app";
+const LOCAL_FRONTEND_URL = "http://localhost:5173";
+
+const getAllowedFrontendUrls = () => [
+  process.env.FRONTEND_URL,
+  process.env.CLIENT_URL,
+  DEFAULT_FRONTEND_URL,
+  process.env.NODE_ENV !== "production" ? LOCAL_FRONTEND_URL : null,
+].filter(Boolean).map(stripTrailingSlash);
+
+const isAllowedFrontendUrl = (url) => {
+  try {
+    const candidate = stripTrailingSlash(url);
+    return getAllowedFrontendUrls().includes(candidate);
+  } catch (error) {
+    return false;
+  }
+};
+
+const getRequestedFrontendUrl = (req) => {
+  const requestedUrl = req.query.redirect_to || req.query.state;
+  return isAllowedFrontendUrl(requestedUrl) ? stripTrailingSlash(requestedUrl) : null;
+};
 
 const getFrontendUrl = (req) => {
-  const host = req.get('host') || "";
-  if (host.includes('localhost') || host.includes('127.0.0.1')) {
-    return "http://localhost:5173";
+  const requestedFrontendUrl = getRequestedFrontendUrl(req);
+  if (requestedFrontendUrl) {
+    return requestedFrontendUrl;
   }
+
+  const host = req.get('host') || "";
+  if (process.env.NODE_ENV !== "production" && (host.includes('localhost') || host.includes('127.0.0.1'))) {
+    return LOCAL_FRONTEND_URL;
+  }
+
   return stripTrailingSlash(
     process.env.FRONTEND_URL ||
     process.env.CLIENT_URL ||
-    "https://dev-tinder-orpin.vercel.app"
+    DEFAULT_FRONTEND_URL
   );
 };
 
@@ -59,6 +88,8 @@ const loginUser = (res, user) => {
     sameSite: isProduction ? "none" : "lax",
     secure: isProduction,
   });
+
+  return token;
 };
 
 // --- GITHUB OAUTH ---
@@ -67,7 +98,9 @@ oauthRouter.get('/auth/github', (req, res) => {
   if (!clientId) return res.status(500).send("GitHub Auth is not configured");
   
   const redirectUri = getOAuthRedirectUri("github", req);
-  const url = `https://github.com/login/oauth/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=user:email`;
+  const frontendUrl = getRequestedFrontendUrl(req);
+  const state = frontendUrl ? `&state=${encodeURIComponent(frontendUrl)}` : "";
+  const url = `https://github.com/login/oauth/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=user:email${state}`;
   res.redirect(url);
 });
 
@@ -118,8 +151,8 @@ oauthRouter.get('/auth/github/callback', async (req, res) => {
         await user.save();
     }
 
-    loginUser(res, user);
-    res.redirect(`${getFrontendUrl(req)}/feed`);
+    const token = loginUser(res, user);
+    res.redirect(`${getFrontendUrl(req)}/feed?token=${encodeURIComponent(token)}`);
   } catch (error) {
     console.error("GitHub Auth Error:", error.message);
     res.redirect(`${getFrontendUrl(req)}/login?error=github`);
@@ -133,7 +166,9 @@ oauthRouter.get('/auth/google', (req, res) => {
   
   const redirectUri = getOAuthRedirectUri("google", req);
   const scope = "https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email";
-  const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${encodeURIComponent(scope)}&access_type=offline`;
+  const frontendUrl = getRequestedFrontendUrl(req);
+  const state = frontendUrl ? `&state=${encodeURIComponent(frontendUrl)}` : "";
+  const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${encodeURIComponent(scope)}&access_type=offline${state}`;
   res.redirect(url);
 });
 
@@ -170,8 +205,8 @@ oauthRouter.get('/auth/google/callback', async (req, res) => {
         await user.save();
     }
 
-    loginUser(res, user);
-    res.redirect(`${getFrontendUrl(req)}/feed`);
+    const token = loginUser(res, user);
+    res.redirect(`${getFrontendUrl(req)}/feed?token=${encodeURIComponent(token)}`);
   } catch (error) {
     console.error("Google Auth Error:", error.message);
     res.redirect(`${getFrontendUrl(req)}/login?error=google`);

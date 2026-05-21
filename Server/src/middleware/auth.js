@@ -9,7 +9,12 @@ const authMiddleware = async (req, res, next) => {
 
     
   try {
-    const token = req.cookies.token;
+    const authHeader = req.get("Authorization") || "";
+    const bearerToken = authHeader.startsWith("Bearer ")
+      ? authHeader.slice("Bearer ".length)
+      : null;
+
+    const token = req.cookies.token || bearerToken;
 
     if (!token) {
       return res.status(401).send("Unauthorized");
