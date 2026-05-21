@@ -46,11 +46,13 @@ const loginUser = (res, user) => {
     { expiresIn: "7d" }
   );
 
+  const isProduction = process.env.NODE_ENV === "production";
+
   res.cookie("token", token, {
     httpOnly: true,
     maxAge: 7 * 24 * 60 * 60 * 1000,
-    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-    secure: process.env.NODE_ENV === "production" || true, // enforce secure for None
+    sameSite: isProduction ? "none" : "lax",
+    secure: isProduction,
   });
 };
 
