@@ -29,6 +29,15 @@ const getBackendUrl = (req) => {
   return stripTrailingSlash(`${req.protocol}://${req.get('host')}`);
 };
 
+const getOAuthRedirectUri = (provider, req) => {
+  const envKey = `${provider.toUpperCase()}_REDIRECT_URI`;
+  if (process.env[envKey]) {
+    return stripTrailingSlash(process.env[envKey]);
+  }
+
+  return `${getBackendUrl(req)}/auth/${provider}/callback`;
+};
+
 // Generate generic JWT and set cookie
 const loginUser = (res, user) => {
   const token = jwt.sign(
@@ -50,8 +59,7 @@ oauthRouter.get('/auth/github', (req, res) => {
   const clientId = process.env.GITHUB_CLIENT_ID;
   if (!clientId) return res.status(500).send("GitHub Auth is not configured");
   
-  const BACKEND_URL = getBackendUrl(req);
-  const redirectUri = `${BACKEND_URL}/auth/github/callback`;
+  const redirectUri = getOAuthRedirectUri("github", req);
   const url = `https://github.com/login/oauth/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=user:email`;
   res.redirect(url);
 });
@@ -116,8 +124,7 @@ oauthRouter.get('/auth/google', (req, res) => {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   if (!clientId) return res.redirect(`${getFrontendUrl(req)}/login?error=not_configured`);
   
-  const BACKEND_URL = getBackendUrl(req);
-  const redirectUri = `${BACKEND_URL}/auth/google/callback`;
+  const redirectUri = getOAuthRedirectUri("google", req);
   const scope = "https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email";
   const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${encodeURIComponent(scope)}&access_type=offline`;
   res.redirect(url);
@@ -125,8 +132,7 @@ oauthRouter.get('/auth/google', (req, res) => {
 
 oauthRouter.get('/auth/google/callback', async (req, res) => {
   const { code } = req.query;
-  const BACKEND_URL = getBackendUrl(req);
-  const redirectUri = `${BACKEND_URL}/auth/google/callback`;
+  const redirectUri = getOAuthRedirectUri("google", req);
 
   try {
     const { data } = await axios.post('https://oauth2.googleapis.com/token', {

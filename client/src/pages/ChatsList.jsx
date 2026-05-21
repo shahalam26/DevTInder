@@ -108,7 +108,7 @@ const ChatsList = ({ contained = false, user: currentUser }) => {
             <div
               key={partner._id}
               onClick={() => navigate(`/chats/${partner._id}`)}
-              className={`flex items-center gap-4 cursor-pointer p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm shadow-[0_2px_10px_rgba(0,0,0,0.02)] border border-slate-200/60 dark:border-slate-800/60 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-pink-500/10 hover:border-pink-300/60 dark:hover:border-pink-500/30 group relative overflow-hidden animate-in fade-in zoom-in-95 duration-300 ${contained ? 'border-none shadow-none rounded-none border-b hover:bg-slate-50 dark:hover:bg-slate-800' : ''}`}
+              className={`flex items-center gap-4 cursor-pointer p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-pink-500/10 hover:border-pink-300 dark:hover:border-pink-500/50 group relative overflow-hidden animate-in fade-in zoom-in-95 duration-300 ${contained ? 'border-x-0 border-t-0 shadow-none rounded-none hover:bg-slate-50 dark:hover:bg-slate-800' : ''}`}
             >
               {/* Avatar */}
               <div 

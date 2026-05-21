@@ -227,10 +227,10 @@ const Chat = ({ user }) => {
       <div className="flex flex-col flex-1 h-full w-full relative">
         
         {/* Unified Chat Window Card */}
-        <div className="flex flex-col flex-1 overflow-hidden bg-white/50 dark:bg-slate-900/50">
+        <div className="flex flex-col flex-1 overflow-hidden bg-slate-100 dark:bg-slate-950">
           
           {/* Header Ribbon */}
-          <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl p-3 sm:p-4 border-b border-slate-200/50 dark:border-slate-800/80 z-10 flex items-center justify-between">
+          <div className="bg-white dark:bg-slate-900 p-3 sm:p-4 border-b border-slate-200 dark:border-slate-800 z-10 flex items-center justify-between">
           
           <div className="flex items-center gap-3">
             <button onClick={() => navigate('/chats')} className="md:hidden p-2 -ml-2 text-slate-400 hover:text-pink-500 transition-colors">
@@ -277,7 +277,7 @@ const Chat = ({ user }) => {
           </div>
 
         {/* Messaging Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col gap-5 bg-gradient-to-b from-transparent to-slate-50/30 dark:to-slate-950/20 relative">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col gap-5 bg-slate-100 dark:bg-slate-950 relative">
           
           {/* Socket Disconnected Banner */}
           {!socketConnected && (
@@ -294,12 +294,12 @@ const Chat = ({ user }) => {
                 <div className="h-8 w-8 animate-spin rounded-full border-4 border-pink-500/30 border-t-pink-500"></div>
              </div>
           ) : errorMsg ? (
-             <div className="m-auto flex flex-col items-center opacity-50 text-center">
+             <div className="m-auto flex flex-col items-center text-center text-slate-600 dark:text-slate-300">
                  <div className="text-4xl mb-2">⚠️</div>
                  <div className="text-sm font-medium">{errorMsg}</div>
              </div>
           ) : messages.length === 0 ? (
-             <div className="m-auto flex flex-col items-center opacity-50">
+             <div className="m-auto flex flex-col items-center text-slate-600 dark:text-slate-300">
                  <div className="text-4xl mb-2">👋</div>
                  <div className="text-center text-sm font-medium">No messages here yet.<br/>Break the ice!</div>
              </div>
@@ -330,14 +330,14 @@ const Chat = ({ user }) => {
         </div>
 
         {/* Sticky Input area */}
-        <div className="bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl p-3 sm:px-6 sm:py-4 border-t border-slate-200/60 dark:border-slate-800/60 z-20">
+        <div className="bg-white dark:bg-slate-900 p-3 sm:px-6 sm:py-4 border-t border-slate-200 dark:border-slate-800 z-20">
           <form onSubmit={handleSend} className="flex gap-3 items-center">
             <div className="flex-1 relative">
                 <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Type your message..."
-                className="w-full h-12 bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/50 dark:border-slate-700/50 px-6 focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500/30 dark:placeholder-slate-400 text-slate-800 dark:text-slate-100 rounded-full transition-all shadow-inner"
+                className="w-full h-12 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-6 focus:ring-2 focus:ring-pink-500/30 focus:border-pink-500/60 placeholder-slate-500 dark:placeholder-slate-400 text-slate-900 dark:text-slate-100 rounded-full transition-all"
                 autoFocus
                 />
             </div>

@@ -44,7 +44,7 @@ const UserProfile = () => {
 
   return (
     <div className="page-section flex justify-center px-4 py-8">
-      <div className="w-full max-w-3xl overflow-hidden rounded-[32px] border border-slate-200/70 bg-white/80 shadow-[0_25px_80px_rgba(15,23,42,0.16)] backdrop-blur dark:border-slate-800/80 dark:bg-slate-900/85 dark:shadow-[0_28px_100px_rgba(2,6,23,0.6)]">
+      <div className="w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_55px_rgba(15,23,42,0.14)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
         <div className="relative h-[300px] sm:h-[400px]">
           {displayImage ? (
             <img
@@ -72,7 +72,7 @@ const UserProfile = () => {
         </div>
 
         <div className="space-y-6 p-6 sm:p-8">
-          <div className="rounded-2xl bg-slate-50/90 p-5 text-base text-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
+          <div className="rounded-xl bg-slate-100 p-5 text-base text-slate-700 dark:bg-slate-800 dark:text-slate-200">
             {profile.about || "This user hasn't added a bio yet."}
           </div>
 

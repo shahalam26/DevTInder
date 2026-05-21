@@ -17,15 +17,15 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-base-200 px-6 text-center">
-          <div className="max-w-md space-y-6">
-            <h1 className="text-4xl font-bold text-error">Something went wrong.</h1>
-            <p className="text-lg text-base-content/80">
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 px-6 text-center text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+          <div className="page-card max-w-md space-y-6 p-8">
+            <h1 className="text-4xl font-bold text-rose-600 dark:text-rose-400">Something went wrong.</h1>
+            <p className="text-lg text-slate-600 dark:text-slate-300">
               We encountered an unexpected error. Please try refreshing the page.
             </p>
             <button
               onClick={() => window.location.reload()}
-              className="btn btn-primary"
+              className="primary-button"
             >
               Refresh Page
             </button>

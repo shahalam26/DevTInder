@@ -20,11 +20,11 @@ export default function Navbar({ user, onLogout }) {
   const isActive = (path) =>
     location.pathname === path
       ? "text-pink-600 font-semibold bg-pink-50/80 dark:text-pink-400 dark:bg-pink-500/10 shadow-sm"
-      : "text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/50 font-medium transition-all duration-200";
+      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 font-medium transition-all duration-200";
 
   return (
     <>
-      <nav className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/70 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/60">
+      <nav className="sticky top-0 z-40 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto flex relative w-full max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           
           {/* Logo */}
@@ -40,7 +40,7 @@ export default function Navbar({ user, onLogout }) {
 
           {/* Centered Desktop Links */}
           {user && (
-            <div className="hidden absolute left-1/2 -translate-x-1/2 items-center p-1 space-x-1 border border-slate-200/50 bg-slate-50/50 rounded-full dark:border-slate-700/50 dark:bg-slate-900/50 md:flex">
+            <div className="hidden absolute left-1/2 -translate-x-1/2 items-center p-1 space-x-1 border border-slate-200 bg-slate-50 rounded-full dark:border-slate-700 dark:bg-slate-900 md:flex">
               <Link to="/feed" className={`rounded-full px-5 py-1.5 text-sm ${isActive("/feed")}`}>Feed</Link>
               <Link to="/requests" className={`rounded-full px-5 py-1.5 text-sm ${isActive("/requests")}`}>Requests</Link>
               <Link to="/matches" className={`rounded-full px-5 py-1.5 text-sm ${isActive("/matches")}`}>Matches</Link>
@@ -69,7 +69,7 @@ export default function Navbar({ user, onLogout }) {
                 </Link>
                 <Link
                   to="/signup"
-                  className="rounded-full bg-slate-900 px-5 py-2 text-sm font-semibold text-white shadow-md hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 transition-colors"
+                  className="rounded-full bg-gradient-to-r from-pink-600 to-violet-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-pink-500/20 transition-all hover:-translate-y-0.5 hover:from-pink-500 hover:to-violet-500 hover:shadow-lg hover:shadow-pink-500/25 focus:outline-none focus:ring-2 focus:ring-pink-500/40 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-slate-950"
                 >
                   Get Started
                 </Link>
@@ -111,7 +111,7 @@ export default function Navbar({ user, onLogout }) {
 
       {/* Mobile Bottom Tab Bar */}
       {user && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around border-t border-slate-200/80 bg-white/90 backdrop-blur-lg pb-safe-area dark:border-slate-800/80 dark:bg-slate-950/90 md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+        <div className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around border-t border-slate-200 bg-white pb-safe-area dark:border-slate-800 dark:bg-slate-950 md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
           <Link to="/feed" className={`flex flex-col items-center justify-center flex-1 py-3 text-xs ${isActive("/feed").includes("text-pink") ? "text-pink-600 dark:text-pink-400" : "text-slate-500 dark:text-slate-400"}`}>
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />

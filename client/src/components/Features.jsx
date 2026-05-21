@@ -7,7 +7,7 @@ export default function Features() {
   ];
 
   return (
-    <section className="bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.15),transparent_60%)] py-16 sm:py-24">
+    <section className="border-y border-slate-200 bg-slate-100 py-16 dark:border-slate-800 dark:bg-slate-950 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
         <h2 className="text-3xl font-bold sm:text-4xl">
           Built for{" "}

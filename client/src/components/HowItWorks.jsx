@@ -15,7 +15,7 @@ export default function HowItWorks() {
           </span>
         </h2>
 
-        <p className="mt-4 text-gray-500 dark:text-gray-400">
+        <p className="mt-4 text-slate-500 dark:text-slate-400">
           Three simple steps to your next collaboration.
         </p>
 

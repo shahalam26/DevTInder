@@ -7,9 +7,6 @@ const Profile = () => {
   const [profile, setProfile] = useState({
     firstName: "",
     lastName: "",
-
-    firstName: "",
-    lastName: "",
     age: "",
     skills: "",
     about: "",
