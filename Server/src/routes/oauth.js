@@ -22,6 +22,11 @@ const getFrontendUrl = (req) => {
 };
 
 const getBackendUrl = (req) => {
+  const host = req.get('host') || "";
+  if (host.includes('localhost') || host.includes('127.0.0.1')) {
+    return stripTrailingSlash(`${req.protocol}://${host}`);
+  }
+
   if (process.env.BACKEND_URL) {
     return stripTrailingSlash(process.env.BACKEND_URL);
   }
