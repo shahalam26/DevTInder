@@ -25,12 +25,19 @@ const initializeSocket = require("./config/socket.js");
 
 const app = express();
 
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  process.env.FRONTEND_URL,
+  "http://localhost:5173",
+  "https://dev-tinder-orpin.vercel.app",
+].filter(Boolean);
+
 // ✅ Trust Proxy for platforms like Render, Vercel, Heroku
 app.set("trust proxy", 1);
 
 // ✅ CORS (IMPORTANT)
 app.use(cors({
-  origin: [process.env.CLIENT_URL, "http://localhost:5173", "https://dev-tinder-orpin.vercel.app"],
+  origin: allowedOrigins,
   credentials: true
 }));
 

@@ -3,9 +3,16 @@ const Message = require("../models/message");
 const User = require("../models/user");
 
 const initializeSocket = (server) => {
+  const allowedOrigins = [
+    process.env.CLIENT_URL,
+    process.env.FRONTEND_URL,
+    "http://localhost:5173",
+    "https://dev-tinder-orpin.vercel.app",
+  ].filter(Boolean);
+
   const io = new Server(server, {
     cors: {
-      origin: [process.env.CLIENT_URL, "http://localhost:5173", "https://dev-tinder-orpin.vercel.app"],
+      origin: allowedOrigins,
       credentials: true,
     },
   });

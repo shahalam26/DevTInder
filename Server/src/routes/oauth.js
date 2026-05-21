@@ -7,16 +7,26 @@ const User = require('../models/user');
 
 const oauthRouter = express.Router();
 
+const stripTrailingSlash = (url = "") => url.replace(/\/+$/, "");
+
 const getFrontendUrl = (req) => {
   const host = req.get('host') || "";
   if (host.includes('localhost') || host.includes('127.0.0.1')) {
     return "http://localhost:5173";
   }
-  return process.env.FRONTEND_URL || process.env.CLIENT_URL || "https://dev-tinder-orpin.vercel.app";
+  return stripTrailingSlash(
+    process.env.FRONTEND_URL ||
+    process.env.CLIENT_URL ||
+    "https://dev-tinder-orpin.vercel.app"
+  );
 };
 
 const getBackendUrl = (req) => {
-  return `${req.protocol}://${req.get('host')}`;
+  if (process.env.BACKEND_URL) {
+    return stripTrailingSlash(process.env.BACKEND_URL);
+  }
+
+  return stripTrailingSlash(`${req.protocol}://${req.get('host')}`);
 };
 
 // Generate generic JWT and set cookie
@@ -42,7 +52,7 @@ oauthRouter.get('/auth/github', (req, res) => {
   
   const BACKEND_URL = getBackendUrl(req);
   const redirectUri = `${BACKEND_URL}/auth/github/callback`;
-  const url = `https://github.com/login/oauth/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&scope=user:email`;
+  const url = `https://github.com/login/oauth/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=user:email`;
   res.redirect(url);
 });
 
@@ -109,7 +119,7 @@ oauthRouter.get('/auth/google', (req, res) => {
   const BACKEND_URL = getBackendUrl(req);
   const redirectUri = `${BACKEND_URL}/auth/google/callback`;
   const scope = "https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email";
-  const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=code&scope=${encodeURIComponent(scope)}&access_type=offline`;
+  const url = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${encodeURIComponent(scope)}&access_type=offline`;
   res.redirect(url);
 });
 
